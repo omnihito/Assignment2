@@ -60,46 +60,63 @@
         android:orientation="vertical">
 
         <RadioGroup
-            android:id="@+id/rg_avator"
+            android:id="@+id/rg_avatar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <RadioButton
-                android:layout_width="match_parent"
+                android:id="@+id/rb_grey"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                android:text="Grey" />
+                android:text="Grey"
+                android:tag="grey" />
 
             <RadioButton
-                android:layout_width="match_parent"
+                android:id="@+id/rb_blue"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                android:text="Blue" />
+                android:text="Blue"
+                android:tag="blue" />
 
             <RadioButton
-                android:layout_width="match_parent"
+                android:id="@+id/rb_orange"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                android:text="Orange" />
+                android:text="Orange"
+                android:tag="orange" />
 
             <RadioButton
-                android:layout_width="match_parent"
+                android:id="@+id/rb_green"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                android:text="Green" />
+                android:text="Green"
+                android:tag="green" />
 
             <RadioButton
-                android:layout_width="match_parent"
+                android:id="@+id/rb_purple"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                android:text="Purple" />
+                android:text="Purple"
+                android:tag="purple" />
 
             <RadioButton
-                android:layout_width="match_parent"
+                android:id="@+id/rb_pink"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                android:text="Pink" />
+                android:text="Pink"
+                android:tag="pink" />
 
         </RadioGroup>
 

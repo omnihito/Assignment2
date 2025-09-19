@@ -1,11 +1,13 @@
 package com.example.myapplication;
 
 import android.os.Bundle;
+import android.content.Intent;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -29,13 +31,23 @@ public class LeaderboardActivity extends AppCompatActivity {
             return insets;
         });
 
-        List<ScoreEntry> entries = getTopScores();
-        populateLeaderboard(entries);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent(LeaderboardActivity.this, MainActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+            }
+        });
+
+        ArrayList<Player> players = Leaderboard.getInstance().getLeaderboard();
+        populateFromPlayers(players);
     }
 
-    private void populateLeaderboard(List<ScoreEntry> entries) {
+    private void populateFromPlayers(List<Player> entries) {
         // Ensure sorted by score desc and limit to 5
-        Collections.sort(entries, Comparator.comparingInt((ScoreEntry e) -> e.score).reversed());
+        Collections.sort(entries, Comparator.comparingInt(Player::getPlayerScore).reversed());
         if (entries.size() > 5) {
             entries = new ArrayList<>(entries.subList(0, 5));
         }
@@ -68,17 +80,17 @@ public class LeaderboardActivity extends AppCompatActivity {
             TextView scoreView = findViewById(scoreIds[i]);
 
             if (i < entries.size()) {
-                ScoreEntry e = entries.get(i);
+                Player e = entries.get(i);
                 if (avatarView != null) {
-                    avatarView.setImageResource(getAvatarDrawableResId(e.avatarColour));
+                    avatarView.setImageResource(e.getPlayerAvatarResId());
                     avatarView.setVisibility(View.VISIBLE);
                 }
                 if (nameView != null) {
-                    nameView.setText(e.playerName);
+                    nameView.setText(e.getPlayerName());
                     nameView.setVisibility(View.VISIBLE);
                 }
                 if (scoreView != null) {
-                    scoreView.setText(String.valueOf(e.score));
+                    scoreView.setText(String.valueOf(e.getPlayerScore()));
                     scoreView.setVisibility(View.VISIBLE);
                 }
             } else {
@@ -89,40 +101,5 @@ public class LeaderboardActivity extends AppCompatActivity {
         }
     }
 
-    private int getAvatarDrawableResId(String colour) {
-        if (colour == null) return R.drawable.img_grey_mole;
-        switch (colour.toLowerCase()) {
-            case "blue": return R.drawable.img_blue_mole;
-            case "orange": return R.drawable.img_orange_mole;
-            case "green": return R.drawable.img_green_mole;
-            case "purple": return R.drawable.img_purple_mole;
-            case "pink": return R.drawable.img_pink_mole;
-            case "grey":
-            case "gray": return R.drawable.img_grey_mole;
-            default: return R.drawable.img_grey_mole;
-        }
-    }
-
-    private List<ScoreEntry> getTopScores() {
-        // TODO: Replace with real data source; using sample data for now
-        List<ScoreEntry> list = new ArrayList<>();
-        list.add(new ScoreEntry("Alice", 1200, "purple"));
-        list.add(new ScoreEntry("Bob", 950, "blue"));
-        list.add(new ScoreEntry("Carol", 1020, "green"));
-        list.add(new ScoreEntry("Dave", 870, "orange"));
-        list.add(new ScoreEntry("Eve", 1110, "pink"));
-        return list;
-    }
-
-    private static class ScoreEntry {
-        final String playerName;
-        final int score;
-        final String avatarColour;
-
-        ScoreEntry(String playerName, int score, String avatarColour) {
-            this.playerName = playerName;
-            this.score = score;
-            this.avatarColour = avatarColour;
-        }
-    }
+    // Back handling migrated to OnBackPressedDispatcher
 }

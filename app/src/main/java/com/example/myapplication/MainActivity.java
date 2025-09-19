@@ -33,4 +33,6 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(this, LeaderboardActivity.class);
         startActivity(intent);
     }
+
+    // Uses default back behavior via OnBackPressedDispatcher
 }
